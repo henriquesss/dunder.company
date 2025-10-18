@@ -1,0 +1,197 @@
+<context>
+# Overview  
+Dunder Mifflin Careers Portal is a humorous, semi-functional website inspired by The Office TV show. The site merges a nostalgic 2000s corporate aesthetic with absurd humor and AI-powered interactivity. Users can apply for fake jobs, chat with Michael Scott (via LLM), and potentially "get hired" or "fired" in pure Dunder Mifflin style. The site combines company information and careers functionality into a single-page application with Google authentication, token-based usage control, and special Easter eggs like the "Dundie Award" that triggers automated hiring emails.
+
+# Core Features  
+## Single-Page Application
+- All content contained within one page with scroll-based navigation
+- Header with Dunder Mifflin logo, tagline, and navigation menu
+- About section with satirical company introduction
+- Careers section displaying open positions as scrollable cards
+
+## Google Authentication System
+- NextAuth integration with Google Provider
+- User creation with initial 100 tokens and empty applications array
+- Session management for returning users
+
+## Job Application Modal
+- Dynamic form that adapts to selected job position
+- Mix of real and comedic questions referencing The Office
+- Form submission saves to database and redirects to chat interface
+
+## Michael Scott AI Chat
+- OpenAI GPT-4o-mini powered chat with Michael Scott persona
+- System prompt for awkwardly motivational and slightly unprofessional responses
+- Token-based usage (1 token per message exchange)
+- Special "Dundie Award" keyword detection triggering automated hire email
+
+## Token Management System
+- 100 initial tokens per user
+- Real-time token deduction and balance tracking
+- Token depletion triggers "Subordinate" flow for user interest registration
+
+# User Experience  
+## User Personas
+- The Office fans seeking entertainment and nostalgia
+- Job seekers looking for a humorous application experience
+- Users interested in AI-powered interactive experiences
+
+## Key User Flows
+1. Landing page → Browse jobs → Apply → Google login → Fill application → Chat with Michael Scott
+2. Chat interaction → Token depletion → Subordinate registration → Return to home
+3. Special flow: Mention "Dundie Award" → Get hired → Receive congratulations email
+
+## UI/UX Considerations
+- 2000s corporate aesthetic with modern functionality
+- Mobile-responsive design
+- Smooth scroll navigation between sections
+- Modal-based application forms
+- Real-time token count display
+- Engaging micro-interactions and animations
+</context>
+<PRD>
+# Technical Architecture  
+## System Components
+- Frontend: Next.js 15 with TailwindCSS and React Hook Form
+- Backend: Next.js API Routes
+- Database: Supabase (PostgreSQL) with Auth and Storage
+- Authentication: NextAuth with Google Provider
+- AI Integration: OpenAI GPT-4o-mini API
+- Email Service: Nodemailer via Gmail/SMTP
+- Deployment: Vercel
+
+## Data Models
+### Users Table
+- id (UUID, Primary Key)
+- name (text, from Google profile)
+- email (text, unique)
+- tokens (integer, remaining tokens)
+- subordinate (boolean, interest registration)
+- created_at (timestamptz)
+
+### Applications Table
+- id (UUID, Primary Key)
+- user_id (UUID, FK to users)
+- job_title (text)
+- answers (jsonb, form responses)
+- created_at (timestamptz)
+
+### Messages Table
+- id (UUID, Primary Key)
+- user_id (UUID, FK to users)
+- application_id (UUID, FK to applications)
+- role (enum: 'user'|'ai')
+- content (text)
+- created_at (timestamptz)
+
+## API Endpoints
+- /api/auth/[...nextauth] - Google authentication
+- /api/apply - Save application data
+- /api/chat - Manage chat and deduct tokens
+- /api/congratulations - Send hire email
+- /api/subordinate - Register user interest
+- /api/tokens - Read/update token balance
+
+# Development Roadmap  
+## Phase 1: Foundation & Core Setup
+- Next.js project setup with TailwindCSS
+- Supabase database configuration and schema creation
+- NextAuth Google authentication setup
+- Basic page structure and navigation
+- Responsive design implementation
+
+## Phase 2: Static Content & UI
+- Header component with logo and navigation
+- About section with company information
+- Careers section with job cards
+- Modal system for application forms
+- Basic styling and animations
+
+## Phase 3: Authentication & User Management
+- Google OAuth integration
+- User registration and session management
+- Token system implementation
+- Protected routes and middleware
+
+## Phase 4: Application System
+- Dynamic application form component
+- Form validation and submission
+- Database integration for applications
+- Job-specific form customization
+
+## Phase 5: AI Chat Integration
+- OpenAI API integration
+- Michael Scott persona system prompt
+- Chat interface implementation
+- Message history and persistence
+- Token deduction system
+
+## Phase 6: Special Features & Polish
+- Dundie Award keyword detection
+- Automated email system (Nodemailer)
+- Subordinate registration flow
+- Error handling and edge cases
+- Performance optimization
+
+## Phase 7: Testing & Deployment
+- Unit and integration testing
+- Vercel deployment configuration
+- Environment variable setup
+- Production database migration
+- Monitoring and analytics
+
+# Logical Dependency Chain
+## Foundation First
+1. Project setup and database schema (Phase 1)
+2. Basic UI components and styling (Phase 2)
+3. Authentication system (Phase 3)
+
+## Core Functionality
+4. Application forms and data persistence (Phase 4)
+5. AI chat system with token management (Phase 5)
+
+## Enhancement & Polish
+6. Special features and Easter eggs (Phase 6)
+7. Testing, deployment, and monitoring (Phase 7)
+
+## MVP Considerations
+- Focus on getting a working single-page app with authentication quickly
+- Prioritize core chat functionality over advanced features
+- Ensure mobile responsiveness from the start
+- Build token system early to manage API costs
+
+# Risks and Mitigations  
+## Technical Challenges
+- **AI API Rate Limits**: Implement token system and rate limiting
+- **Database Performance**: Use proper indexing and query optimization
+- **Authentication Complexity**: Start with NextAuth examples and documentation
+
+## MVP Scope Management
+- **Feature Creep**: Focus on core chat functionality first, add Easter eggs later
+- **UI Complexity**: Use TailwindCSS components and keep design simple initially
+- **API Integration**: Test OpenAI integration early and have fallback responses
+
+## Resource Constraints
+- **API Costs**: Implement token limits and usage monitoring
+- **Development Time**: Prioritize working prototype over perfect design
+- **Database Costs**: Optimize queries and implement proper caching
+
+# Appendix  
+## Security Considerations
+- Secure OAuth 2.0 implementation
+- Session validation on all protected routes
+- Input sanitization for chat messages
+- Rate limiting for API endpoints
+
+## Success Metrics
+- Average session duration (>2 minutes)
+- Percentage of users triggering Dundie Award
+- Application completion rate
+- Subordinate registration rate
+
+## Future Enhancements
+- Multi-agent interview mode (Dwight, Jim)
+- Leaderboard system
+- Token refill or referral system
+- Michael's Wall of Fame
+</PRD>
